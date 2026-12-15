@@ -91,6 +91,55 @@ h2 {
     font-size: 20px;
   }
 }
+
+.auth-page {
+  width: min(100% - 32px, 360px);
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.auth-form {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+.auth-form input,
+.auth-form button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.auth-form button {
+  color: var(--bg);
+  background: var(--accent);
+  border: 0;
+  cursor: pointer;
+}
+
+.auth-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.auth-error {
+  color: #c62828;
+}
+
+.auth-switch,
+.auth-links {
+  margin-top: 20px;
+}
+
+.auth-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
 p {
   margin: 0;
 }
