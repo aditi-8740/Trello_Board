@@ -28,10 +28,10 @@ function Signup() {
   }
 
   return (
-    <div>
-      <h1>Create your TaskFlow account</h1>
+    <div className="auth-page">
+      <h1>Create your TrelloBoard account</h1>
 
-      <form onSubmit={handleSignup}>
+      <form className="auth-form" onSubmit={handleSignup}>
         <input
           type="email"
           placeholder="Email"
@@ -53,7 +53,7 @@ function Signup() {
         </button>
       </form>
 
-      {error && <p>{error}</p>}
+      {error && <p className="auth-error">{error}</p>}
     </div>
   );
 }

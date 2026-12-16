@@ -1,0 +1,182 @@
+.board-page {
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.list-column input {
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.lists-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 4px 16px;
+  box-sizing: border-box;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--accent-border) var(--code-bg);
+  scrollbar-width: thin;
+}
+
+.lists-row::-webkit-scrollbar {
+  height: 10px;
+}
+
+.lists-row::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: var(--code-bg);
+}
+
+.lists-row::-webkit-scrollbar-thumb {
+  border: 2px solid var(--code-bg);
+  border-radius: 999px;
+  background: var(--accent-border);
+}
+
+.lists-row::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+.list-column {
+  display: flex;
+  flex: 0 0 min(280px, calc(100vw - 64px));
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--social-bg);
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.list-column h3 {
+  margin: 0;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.task-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+.task-card span {
+  flex: 1 1 100%;
+}
+
+.task-card .card-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 6px;
+  background: transparent;
+}
+
+.task-card .edit-card-button:hover {
+  background: var(--accent-bg);
+}
+
+.task-card .delete-card-button:hover {
+  background: rgba(180, 35, 24, 0.1);
+}
+
+.task-card .card-action-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.card-action-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.list-column form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.list-column form input {
+  flex: 1 1 100%;
+}
+
+.create-list-column input {
+  flex: 1 1 100%;
+}
+
+.create-list-column {
+  position: relative;
+  padding-top: 48px;
+}
+
+.board-page .cancel-create-list {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.board-page .add-list-tile {
+  display: flex;
+  flex: 0 0 min(280px, calc(100vw - 64px));
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 16px;
+  border: 1px dashed var(--accent-border);
+  border-radius: 12px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  box-sizing: border-box;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.board-page .add-list-tile:hover {
+  background: var(--accent-border);
+  border-color: var(--accent);
+}
+
+.board-page button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .board-page {
+    padding: 16px;
+  }
+}

@@ -3,6 +3,8 @@ import { useAuth } from "./context/AuthContext";
 
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import BoardPage from "./pages/BoardPage";
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -50,12 +52,16 @@ function App() {
         path="/"
         element={
           <ProtectedRoute>
-            <div>
-              <h1>TaskFlow Dashboard</h1>
-              <p>Welcome, {user?.email}</p>
-              <button onClick={signOut}>Logout</button>
-            </div>
-          </ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>            
+        }
+      />
+      <Route
+        path="/boards/:boardId"
+        element={
+          <ProtectedRoute>
+            <BoardPage />
+          </ProtectedRoute>            
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />
