@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 function Login() {
   const { signIn } = useAuth();
@@ -54,6 +54,9 @@ function Login() {
       </form>
 
       {error && <p className="auth-error">{error}</p>}
+      <p className="auth-switch">
+        Didn't sign up? <Link to="/signup">Sign up now</Link>
+      </p>
     </div>
   );
 }

@@ -272,35 +272,39 @@ function BoardPage() {
 
       <h1>{board.title}</h1>
       {isOwner && (
-        <div>
-          <h3>Manage Members</h3>
+        <section className="members-area">
+          <div className="member-management">
+            <h3>Manage Members</h3>
 
-          <form onSubmit={addMember}>
-            <input
-              type="email"
-              value={newMemberEmail}
-              onChange={(e) => setNewMemberEmail(e.target.value)}
-              placeholder="Enter registered user's email"
-              required
-            />
+            <form className="member-form" onSubmit={addMember}>
+              <input
+                type="email"
+                value={newMemberEmail}
+                onChange={(e) => setNewMemberEmail(e.target.value)}
+                placeholder="Enter registered user's email"
+                required
+              />
 
-            <select
-              value={newMemberRole}
-              onChange={(e) => setNewMemberRole(e.target.value)}
-            >
-              <option value="member">Member</option>
-              <option value="viewer">Viewer</option>
-            </select>
+              <select
+                value={newMemberRole}
+                onChange={(e) => setNewMemberRole(e.target.value)}
+              >
+                <option value="member">Member</option>
+                <option value="viewer">Viewer</option>
+              </select>
 
-            <button type="submit">Add Member</button>
-          </form>
+              <button type="submit">Add Member</button>
+            </form>
+          </div>
 
-          {members.map((member) => (
-            <p key={member.id}>
-              {member.email} — {member.role}
-            </p>
-          ))}
-        </div>
+          <div className="member-list">
+            {members.map((member) => (
+              <p key={member.id}>
+                {member.email} — {member.role}
+              </p>
+            ))}
+          </div>
+        </section>
       )}
       <div className="lists-row">
         {lists.map((list) => (
